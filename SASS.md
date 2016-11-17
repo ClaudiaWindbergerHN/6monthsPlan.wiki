@@ -83,3 +83,69 @@ Equivalent CSS:
   transform: rotatey(-180deg);
 }
 ```
+
+# Mixin
+Lets you make groups of CSS that you want to reuse:
+
+```sass
+@mixin backface-visibility {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -moz-backface-visibility: hidden;
+  -ms-backface-visibility: hidden;
+  -o-backface-visibility: hidden;
+}
+```
+
+```sass
+.notecard{
+.front, .back {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+
+    @include backface_visibility;
+  }
+}
+```
+
+Equivalent CSS:
+```css
+.notecard .front, .notecard .back {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+
+   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden; 
+  -moz-backface-visibility: hidden;
+  -ms-backface-visibility: hidden;
+  -o-backface-visibility: hidden;
+}
+```
+
+You can also define the value later:
+```sass
+@mixin backface-visibility($visibility) {
+  backface-visibility: $visibility;
+  -webkit-backface-visibility: $visibility;
+  -moz-backface-visibility: $visibility;
+  -ms-backface-visibility: $visibility;
+  -o-backface-visibility: $visibility;
+}
+```
+
+```sass
+@include backface-visibility(hidden);
+```
+
+And you can define a default value:
+```sass
+@mixin backface-visibility($visibility: hidden) {
+   backface-visibility: $visibility;
+  -webkit-backface-visibility: $visibility;
+  -moz-backface-visibility: $visibility;
+  -ms-backface-visibility: $visibility;
+  -o-backface-visibility: $visibility;
+}
+```
