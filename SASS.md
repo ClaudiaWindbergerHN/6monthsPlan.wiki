@@ -149,3 +149,26 @@ And you can define a default value:
   -o-backface-visibility: $visibility;
 }
 ```
+
+You can even define more than one argument:
+```scss
+@mixin dashed-border($width, $color: #FFF) {
+  border: {
+     color: $color;
+     width: $width;
+     style: dashed;
+  }
+}
+```
+You can then choose only the width and leave default color, define both or overwrite the default color:
+```scss
+@include dashed-border(3px);
+```
+
+```scss
+@include dashed-border(3px, green);
+```
+
+```scss
+@include dashed-border(color: purple, width: 5px); 
+```
