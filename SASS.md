@@ -172,3 +172,26 @@ You can then choose only the width and leave default color, define both or overw
 ```scss
 @include dashed-border(color: purple, width: 5px); 
 ```
+
+You can also **choose the arguments from a list**
+```scss
+@mixin stripes($direction, $width-percent, $stripe-color, $stripe-background: #FFF) {
+  background: repeating-linear-gradient(
+    $direction,
+    $stripe-background,
+    $stripe-background ($width-percent - 1),
+    $stripe-color 1%,
+    $stripe-background $width-percent
+  );
+}
+```
+```scss
+$stripe-properties: to bottom, 15%, blue, white;
+```
+
+```scss
+.definition {
+    @include stripes($stripe-properties...);
+  }
+```
+
