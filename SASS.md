@@ -124,7 +124,7 @@ Equivalent CSS:
 }
 ```
 
-You can also **define the value later**:
+## Define the value later
 ```sass
 @mixin backface-visibility($visibility) {
   backface-visibility: $visibility;
@@ -139,7 +139,7 @@ You can also **define the value later**:
 @include backface-visibility(hidden);
 ```
 
-And you can define a **default value**:
+## Define a default value
 ```sass
 @mixin backface-visibility($visibility: hidden) {
    backface-visibility: $visibility;
@@ -150,7 +150,7 @@ And you can define a **default value**:
 }
 ```
 
-You can even define **more than one argument**:
+## Define more than one argument
 ```scss
 @mixin dashed-border($width, $color: #FFF) {
   border: {
@@ -173,7 +173,7 @@ You can then choose only the width and leave default color, define both or overw
 @include dashed-border(color: purple, width: 5px); 
 ```
 
-You can also **choose the arguments from a list**
+## Choose the arguments from a list
 ```scss
 @mixin stripes($direction, $width-percent, $stripe-color, $stripe-background: #FFF) {
   background: repeating-linear-gradient(
