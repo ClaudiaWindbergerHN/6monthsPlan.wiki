@@ -202,6 +202,7 @@ Insert piece of string (f.e. to use in file name)
   object-fit: cover;
 }
 ```
+```scss
 .photo { 
   @include photo-content('titanosaur');
   }
@@ -211,4 +212,34 @@ Equivalent CSS:
 .photo { 
   content: url(titanosaur.jpg);
 }
+```
+## & Selector
+Same as usual
+```scss
+@mixin text-hover($color){
+  &:hover {
+      color: $color; 
+  }
+}
+```
+```scss
+  .word { //SCSS: 
+    display: block; 
+    text-align: center;
+    position: relative;
+    top: 40%;
+    @include text-hover(red);
+  }
+```
+Equivalent CSS:
+```css
+  .word{ 
+    display: block;
+    text-align: center;
+    position: relative;
+    top: 40%;
+  }
+  .word:hover{
+    color: red;
+  }
 ```
