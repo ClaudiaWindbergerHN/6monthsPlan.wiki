@@ -309,13 +309,12 @@ File structure
 ![](https://s3.amazonaws.com/codecademy-content/courses/Sass/sass_structure.svg)
 
 ## Importing other SCSS files
-Sass extends the existing CSS @import rule to allow including other SCSS and Sass files.
+Use @import rule to to include other SCSS and Sass files.
 
 Typically, all imported SCSS files are imported into a main SCSS file which is then combined to make a single CSS output file.
 
-The main/global SCSS file has access to any variables or mixins defined in its imported files. The `@import command takes a filename to import.
+The main/global SCSS file has access to any variables or mixins defined in its imported files. 
 
-In your main.scss:
 ```scss
 @import "helper/placeholders";
 ```
@@ -324,4 +323,15 @@ Above code imports the file "_placeholders" from the folder "helper"
 
 Note: If the import has media queries it will behave as normal CSS import
 
-
+## Extend
+Instead of giving an element two classes in the HTML
+```scss
+.lemonade {
+  border: 1px yellow;
+  background-color: #fdd;
+}
+.strawberry {
+  @extend .lemonade;
+  border-color: pink;
+}
+```
