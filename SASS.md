@@ -261,6 +261,7 @@ height: $width/6;
 ```
 
 ## Each Loops
+Each loops in Sass iterate on each of the values on a list.
 ```scss
 $list: (orange, purple, teal);
 ```
@@ -271,3 +272,36 @@ $list: (orange, purple, teal);
   }
 }
 ```
+## For Loops
+For loops in Sass can be used to style numerous elements or assigning properties all at once.
+```scss
+$total: 10; //Number of .ray divs in our html
+```
+```scss
+@for $i from 1 through $total {
+  .ray:nth-child(#{$i}) {
+    background: blue;
+   }
+}
+```
+Would set 10 childs to blue
+
+## If
+```scss
+width: if( $condition, $value-if-true, $value-if-false);
+```
+## Elseif
+```scss
+@mixin deck($suit) {
+ @if($suit == hearts || $suit == spades){
+   color: blue;
+ }
+ @else-if($suit == clovers || $suit == diamonds){
+   color: red;
+ }
+ @else{
+   //some rule
+ }
+}
+```
+# BEST PRACTICES
