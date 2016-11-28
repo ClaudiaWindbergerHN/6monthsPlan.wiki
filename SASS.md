@@ -307,3 +307,21 @@ width: if( $condition, $value-if-true, $value-if-false);
 # BEST PRACTICES
 File structure
 ![](https://s3.amazonaws.com/codecademy-content/courses/Sass/sass_structure.svg)
+
+## Importing other SCSS files
+Sass extends the existing CSS @import rule to allow including other SCSS and Sass files.
+
+Typically, all imported SCSS files are imported into a main SCSS file which is then combined to make a single CSS output file.
+
+The main/global SCSS file has access to any variables or mixins defined in its imported files. The `@import command takes a filename to import.
+
+In your main.scss:
+```scss
+@import "helper/placeholders";
+```
+Partials files must start with "_"
+Above code imports the file "_placeholders" from the folder "helper"
+
+Note: If the import has media queries it will behave as normal CSS import
+
+
