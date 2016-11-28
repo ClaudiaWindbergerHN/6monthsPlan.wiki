@@ -245,3 +245,17 @@ Equivalent CSS:
 ```
 
 # FUNCTIONS AND OPERATIONS
+## Fade-out / Fade-in
+```scss
+$color: rgba(39, 39, 39, 0.5);
+$amount: 0.1;
+$color2: fade-out($color, $amount);
+```
+## Mathematical functions
+```scss
+color: red + blue;
+```
+Note: % is the remainder so 9%2 = 1
+```scss
+height: $width/6;
+```
