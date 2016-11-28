@@ -194,4 +194,21 @@ $stripe-properties: to bottom, 15%, blue, white;
     @include stripes($stripe-properties...);
   }
 ```
-
+## String Interpolation
+Insert piece of string (f.e. to use in file name)
+```scss
+@mixin photo-content($file) {
+  content: url(#{$file}.jpg); //string interpolation
+  object-fit: cover;
+}
+```
+.photo { 
+  @include photo-content('titanosaur');
+  }
+```
+Equivalent CSS:
+```css
+.photo { 
+  content: url(titanosaur.jpg);
+}
+```
