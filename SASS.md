@@ -243,3 +243,5 @@ Equivalent CSS:
     color: red;
   }
 ```
+
+# FUNCTIONS AND OPERATIONS
