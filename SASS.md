@@ -252,10 +252,10 @@ $amount: 0.1;
 $color2: fade-out($color, $amount);
 ```
 ## Mathematical functions
-```scss
+```css
 color: red + blue;
 ```
 Note: % is the remainder so 9%2 = 1
-```scss
+```css
 height: $width/6;
 ```
