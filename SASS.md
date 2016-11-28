@@ -259,3 +259,15 @@ Note: % is the remainder so 9%2 = 1
 ```css
 height: $width/6;
 ```
+
+## Each Loops
+```scss
+$list: (orange, purple, teal);
+```
+```scss
+@each $item in $list {
+  .#{$item} {
+    background: $item;
+  }
+}
+```
