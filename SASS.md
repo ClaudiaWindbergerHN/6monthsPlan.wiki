@@ -305,3 +305,5 @@ width: if( $condition, $value-if-true, $value-if-false);
 }
 ```
 # BEST PRACTICES
+File structure
+![](https://s3.amazonaws.com/codecademy-content/courses/Sass/sass_structure.svg)
