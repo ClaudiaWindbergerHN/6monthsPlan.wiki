@@ -84,7 +84,7 @@ Equivalent CSS:
 }
 ```
 
-# Mixin
+# MIXINs
 Lets you make groups of CSS that you want to reuse:
 
 ```sass
