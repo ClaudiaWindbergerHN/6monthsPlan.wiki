@@ -92,6 +92,19 @@ After merging with master
 git branch -d branch_name
 ```
 
+# Teamwork
+You can use remotes - a shared Git repository
+Clone the remote repository to work on it:
+```
+git clone remote_location clone_name
+```
+The location is the web address or file path
+Your teammates will not know if you commit changes to the copy
+
+Go to your copy
+```
+cd clone_name
+```
 
 
 
