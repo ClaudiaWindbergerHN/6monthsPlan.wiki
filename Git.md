@@ -53,3 +53,7 @@ Reset it to the HEAD commit:
 ```
 git reset HEAD filename
 ```
+## Reset to a certain commit
+```
+git reset first7Characters
+```
