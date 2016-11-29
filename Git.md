@@ -10,6 +10,11 @@ Add a file to the staging area (where changes will be tracked):
 ```
 git add filename
 ```
+Commit multiple files
+```
+git add filname1 filename2
+```
+
 ## Changes in working area
 If you make changes in the working area (source file) you can then compare it with staging area:
 ```
@@ -19,6 +24,10 @@ git diff filename
 
 ## Commit
 Stores changes from the staging area in the repository
+See if there have been changes waiting for a commit:
+```
+git status
+```
 Enter a commit message:
 ```
 git commit -m "this and that added"
@@ -30,5 +39,17 @@ git log
 ```
 
 # Backtrack
-Undo changes
-
+## Undo changes in commit area
+The most recently made commit is the HEAD commit:
+```
+git show HEAD
+```
+Restore to the point before that commit:
+```
+git checkout HEAD filename
+```
+## Undo changes in staging area
+Reset it to the HEAD commit:
+```
+git reset HEAD filename
+```
