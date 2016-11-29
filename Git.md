@@ -57,3 +57,35 @@ git reset HEAD filename
 ```
 git reset first7Characters
 ```
+# Branches
+Working on different versions of a project
+At the end you can merge with master
+
+Check which branch you're on:
+```
+git branch
+```
+
+## Create a new branch
+```
+git branch new_branch
+```
+
+## Switch to another branch
+```
+git checkout branch_name
+```
+
+## Merge branch with master
+```
+git merge branch_name
+```
+
+## Conflicts
+When commiting changes in master and branch and try to merge - system doesn't know what changes are correct
+It will add comments in the file marking master as HEAD
+Edit as required and add again/commit again
+
+
+
+
