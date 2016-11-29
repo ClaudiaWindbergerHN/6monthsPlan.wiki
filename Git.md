@@ -86,6 +86,12 @@ When commiting changes in master and branch and try to merge - system doesn't kn
 It will add comments in the file marking master as HEAD
 Edit as required and add again/commit again
 
+## Delete a branch
+After merging with master
+```
+git branch -d branch_name
+```
+
 
 
 
