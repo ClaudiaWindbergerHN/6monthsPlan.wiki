@@ -98,7 +98,7 @@ Clone the remote repository to work on it:
 ```
 git clone remote_location clone_name
 ```
-The location is the web address or file path
+The location is the web address or file path - in github URL can be found on right side in code section
 Your teammates will not know if you commit changes to the copy
 
 Go to your copy
