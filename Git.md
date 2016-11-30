@@ -106,5 +106,24 @@ Go to your copy
 cd clone_name
 ```
 
+## List remotes
+```
+git remove -v
+```
 
+## See if changes have been made
+```
+git fetch
+```
+
+## Integrate the origin into your local master
+```
+git merge origin/master
+```
+
+## Push your branch to the remote
+From there it can then be merged into the master branch
+```
+git push origin branch_name
+```
 
