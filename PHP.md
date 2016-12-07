@@ -142,3 +142,15 @@ while(cond) {
    // looped statements go here
 }
 ```
+
+## Do while loops
+Code will be executed at least once - will be checked after
+```php
+<?php
+$i = 0;
+do {
+    echo $i;
+} while ($i > 0);
+?>
+```
+
