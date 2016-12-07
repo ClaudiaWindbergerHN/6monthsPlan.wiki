@@ -122,4 +122,23 @@ for ($i = 0; $i < 10; $i++) {
 ?>
 ```
 
+## ForEach loops
+Goes through every element of a list
+```php
+<?php
+  $numbers = array(1, 2, 3);
 
+  foreach($numbers as $item) {
+      echo $item;
+  }
+?>
+```
+For each thing in $numbers, assign that thing temporarily to the variable $item.
+
+## While loops
+You don't know how many times you want to repeat the loop - will operate as long as condition is true
+```php
+while(cond) {
+   // looped statements go here
+}
+```
