@@ -95,3 +95,31 @@ case 3:
     echo '$i is somewhere between 1 and 3.';
     break;
 ```
+
+# ARRAYS
+```php
+      <?php
+        $tens = array(10, 20, 30, 40, 50);
+        $tens[2] = 5;
+        echo $tens[2];
+      ?>
+```
+Changes and prints 3rd number;
+
+## Remove elements from array or whole array
+```php
+unset($array[2]);
+unset($array);
+```
+
+# LOOPS
+```php
+<?php
+for ($i = 0; $i < 10; $i++) {
+    echo $i;
+}
+// echoes 0123456789
+?>
+```
+
+
