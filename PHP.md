@@ -55,3 +55,43 @@ $myAge = 32;
 ?>
 ```
 
+# IF STATEMENTS
+```php
+<?php
+  $name = "Edgar";
+
+  if ($name == "Simon") {
+    print "I know you!";
+  }
+  else {
+    print "Who are you?";
+  }
+?>
+```
+
+# SWITCH STATEMENTS
+```php
+    <?php
+    switch (2) {
+        case 0:
+            echo 'The value is 0';
+            break;
+        case 1:
+            echo 'The value is 1';
+            break;
+        case 2:
+            echo 'The value is 2';
+            break;
+        default:
+            echo "The value isn't 0, 1 or 2";
+    }
+    ?>
+```
+Different cases, same output - don't add break:
+```php
+case 1:
+case 2:
+case 3:
+    echo '$i is somewhere between 1 and 3.';
+    break;
+```
