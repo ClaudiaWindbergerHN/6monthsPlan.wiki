@@ -94,6 +94,15 @@ git branch -d branch_name
 
 # Teamwork
 You can use remotes - a shared Git repository
+
+Get URL where local repository will be pushed
+```
+git remote add origin name URL
+```
+Push changes to GitHub
+```
+git push origin master
+```
 Clone the remote repository to work on it:
 ```
 git clone remote_location clone_name
@@ -108,7 +117,7 @@ cd clone_name
 
 ## List remotes
 ```
-git remove -v
+git remote -v
 ```
 
 ## See if changes have been made
