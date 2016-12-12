@@ -154,3 +154,65 @@ do {
 ?>
 ```
 
+# FUNCTIONS
+## String length
+```php
+$length = strlen("david");
+print $length;
+```
+!NOTE: echo has no return value, print does and can be used in expressions
+
+## Return sub string
+```php
+$myname = "David";
+$partial = substr($myname, 0, 3);
+print $partial;
+```
+
+## Turn String into upper case or lowercase
+```php
+$uppercase = strtoupper($myname);
+$lowercase = strtolower($uppercase);
+```
+
+## Find position of a substring
+```php
+strpos("emily", "e");   // 0
+```
+
+## Math
+### Round
+```php
+$round_decimal = round(M_PI, 4);
+print $round_decimal; // prints 3.1416
+```
+
+### Random number
+```php
+print rand(1,10);
+```
+If you don't add min and max it chooses number between 0 and 32767
+
+## Array functions
+
+### Add element to array
+```php
+$fav_bands = array();
+array_push($fav_bands, "Maroon 5");
+```
+
+### Return number of elements in array
+```php
+print count($fav_bands);
+```
+
+### Sort and unsort array
+```php
+sort($array);
+rsort($array);
+```
+
+### Print array with seperators
+```php
+print join(", ", $array);
+```
