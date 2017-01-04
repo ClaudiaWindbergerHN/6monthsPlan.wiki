@@ -270,15 +270,16 @@ As all persons would be the same - it's a function within a class
 You can assign values to different properties
 
 ```php
-public function __construct(){
+public function __construct($firstname, $lastname, $age){
    $this->firstname = $firstname;
    $this->lastname = $lastname;
    $this->age = $age;
 }
 ```
-You can then create new properties like this
+You can then retrieve values like this
 ```php
 $student = new Person("me", "meee", 25);
+echo $student->age;
 ```
 
 
