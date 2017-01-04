@@ -267,7 +267,7 @@ echo $teacher->isAlive;
 
 ## Constructors
 As all persons would be the same - it's a function within a class
-You can assign values to different properties
+You can assign keywords to asign values to new instance (here Person)
 
 ```php
 public function __construct($firstname, $lastname, $age){
@@ -282,4 +282,12 @@ $student = new Person("me", "meee", 25);
 echo $student->age;
 ```
 
+### Methods without keywords (__construct)
+```php
+public function greet(){
+  return "Hello, my name is " . $this->firstname . " " . $this->lastname . ". Nice to meet you! :-)";
+}
+
+echo $teacher->greet();
+```
 
