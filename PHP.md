@@ -216,3 +216,69 @@ rsort($array);
 ```php
 print join(", ", $array);
 ```
+
+## Function
+```php
+// Here we define the function...
+function helloWorld() {
+    return "Hello world!";
+}
+          
+// ...and here we call it!
+helloWorld();
+```
+! return saves the value instead of printing it
+
+### Function with arguments
+```php
+function aboutMe($name, $age){
+            echo "Hello! My name is " . $name . " and I am " . $age . " years old.";
+            }
+        aboutMe("me", "23");
+```
+! separate different types of values with "."
+
+
+# Objects
+Functions and arrays are objects too
+
+## Classes
+```php
+  class Classname {
+
+  }
+  $obj1 = new Classname();
+```
+
+Add properties to class, create new person, echo isAlive status of a person
+```php
+class Person{
+   public $isAlive = true;
+   public $firstname;
+   public $lastname;
+   public $age;
+}
+$teacher = new Person();
+$student = new Person();
+            
+echo $teacher->isAlive;
+```
+! The visibility of a property, a method or a constant can be defined by prefixing the declaration with the keywords public, protected or private. Class members declared public can be accessed everywhere. Members declared protected can be accessed only within the class itself and by inheriting classes. Members declared as private may only be accessed by the class that defines the member.
+
+## Constructors
+As all persons would be the same - it's a function within a class
+You can assign values to different properties
+
+```php
+public function __construct(){
+   $this->firstname = $firstname;
+   $this->lastname = $lastname;
+   $this->age = $age;
+}
+```
+You can then create new properties like this
+```php
+$student = new Person("me", "meee", 25);
+```
+
+
