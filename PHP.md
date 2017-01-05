@@ -291,3 +291,28 @@ public function greet(){
 echo $teacher->greet();
 ```
 
+## Built-in PHP functions
+
+### is_a()
+Check if object is instance of a class
+```php
+if (is_a($me, "Person")) {
+          echo "I'm a person, ";
+        }
+```
+
+## property_exists()
+Check if object has a property
+```php
+if (property_exists($me, "name")) {
+          echo "I have a name, ";
+        }
+```
+
+## method_exists()
+Check if object has a method
+```php
+if (method_exists($me, "dance")) {
+          echo "and I know how to dance!";
+        }
+```
