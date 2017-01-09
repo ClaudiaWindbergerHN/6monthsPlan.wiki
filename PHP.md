@@ -112,6 +112,25 @@ unset($array[2]);
 unset($array);
 ```
 
+## Associative Arrays (Maps)
+More descriptive values - assign values to values
+```php
+$myAssocArray = array('year' => 2012, 'colour' => 'blue', 'doors' => 5);
+
+echo $myArray[1];
+echo $myAssocArray['colour'];
+```
+
+## Multidimensional Arrays
+```php
+$deck = array(array('2 of Diamonds', 2),
+                      array('5 of Diamonds', 5),
+                      array('7 of Diamonds', 7),
+                      array('9 of Diamonds', 9),
+                      );
+echo 'You have the ' . $deck[3][0] . '!';
+```
+
 # LOOPS
 ```php
 <?php
@@ -120,6 +139,14 @@ for ($i = 0; $i < 10; $i++) {
 }
 // echoes 0123456789
 ?>
+```
+
+```php
+$food = array('pizza', 'salad', 'burger');
+$length = count($food);
+for ($i = 0; $i < $length; $i++) {
+        echo $food[$i] . '<br />';
+      }
 ```
 
 ## ForEach loops
@@ -134,6 +161,15 @@ Goes through every element of a list
 ?>
 ```
 For each thing in $numbers, assign that thing temporarily to the variable $item.
+
+## For each loops with associative arrays
+```php
+$salad = array('lettuce' => 'with', 'tomato' => 'without', 'onions' => 'with');
+
+foreach ($salad as $ingredient=>$include) {
+        echo $include . ' ' . $ingredient . '<br />';
+      }
+```
 
 ## While loops
 You don't know how many times you want to repeat the loop - will operate as long as condition is true
