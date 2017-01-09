@@ -435,4 +435,3 @@ Blogger::say();
 echo Blogger::cats;
 ```
 
-# ARRAYS
