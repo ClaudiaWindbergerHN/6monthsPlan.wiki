@@ -239,7 +239,7 @@ function aboutMe($name, $age){
 ! separate different types of values with "."
 
 
-# Objects
+# OBJECTS
 Functions and arrays are objects too
 
 ## Classes
@@ -317,7 +317,7 @@ if (method_exists($me, "dance")) {
         }
 ```
 
-# Inheritance
+# INHERITANCE
 A way for one class to take on the properties or methods of another class. You could say that the one class extends the other.
 
 ```php
@@ -354,3 +354,17 @@ class Vehicle {
   }
 }
 ```
+
+# CONSTANTS
+Variables that are not changeable
+```php
+class Immortal extends Person {
+  const alive = true;
+}
+
+// If true...
+if (Immortal::alive) {
+  echo "I live forever!";
+}
+```
+! Use :: to access a constant, constants do not start with $
