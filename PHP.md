@@ -316,3 +316,41 @@ if (method_exists($me, "dance")) {
           echo "and I know how to dance!";
         }
 ```
+
+# Inheritance
+A way for one class to take on the properties or methods of another class. You could say that the one class extends the other.
+
+```php
+class Shape {
+   public $hasSides = true;
+}
+        
+class Square extends Shape {
+}
+        
+$square = new Square();
+        
+if ( property_exists($square, "hasSides") ) {
+    echo "I have sides!";
+}
+```
+
+## Overwriting parent methods
+```php
+class Shape {
+  $sides = true;
+}
+
+class Square extends Shape {
+  $sides = 4;
+}
+``
+
+## Prevent methods to be overwritten
+```php
+class Vehicle {
+  final public function drive() {
+    return "I'm drivin' here!";
+  }
+}
+```
