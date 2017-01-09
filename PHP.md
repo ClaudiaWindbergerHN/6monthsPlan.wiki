@@ -368,3 +368,33 @@ if (Immortal::alive) {
 }
 ```
 ! Use :: to access a constant, constants do not start with $
+
+## Static
+The static keyword lets you use a class' property or method without having to create an instance of that class.
+```php
+class Person {
+  public static $isAlive = "Yep!"
+  public static function greet() {
+    echo "Hello there!";
+  }
+}
+
+echo Person::$isAlive;
+// prints "Yep!"
+Person::greet();
+// prints "Hello there!"
+```
+
+## Final example
+```php
+class Person {
+          public static function say() {
+              echo "Here are my thoughts!";
+              }
+}
+class Blogger extends Person {
+            const cats = 50;
+}
+Blogger::say();
+echo Blogger::cats;
+``
