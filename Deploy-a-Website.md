@@ -37,6 +37,14 @@ git commit -m "Save my work"
 git push -u origin master
 ```
 
+# WHAT WE NEED TO DO
+1. Create an AWS account and access Route 53
+2. Purchase a domain name
+3. Access the Hosted Zone for that domain name
+4. Confirm the NS (name server) records
+5. Create A and CNAME records
+6. Use dig to display information about your domain name
+
 # PURCHASE A URL WITH Amazon Web Services (AWS) 
 https://aws.amazon.com.
 
