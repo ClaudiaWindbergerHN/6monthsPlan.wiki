@@ -62,3 +62,11 @@ h1 {
   word-spacing: 0.3em;
 }
 ```
+
+#Specific targeting
+All <p> with class breaking
+```css
+p.breaking {
+  line-height: 1.3em;
+}
+```
