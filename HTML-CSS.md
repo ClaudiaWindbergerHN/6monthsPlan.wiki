@@ -71,3 +71,56 @@ p.breaking {
 }
 ```
 
+#Center align with margin auto
+Only possible if div has a set width
+
+#Difference between visablity:hidden and display:none
+An element with display: none will be completely removed from the web page. An element with visibility: hidden, however, will not be visible on the web page, but the space reserved for it will.
+
+#Default Box-sizing
+In CSS, the box-sizing property controls the type of box model the browser should use when interpreting a web page.
+
+The default value of this property is content-box. This is the same box model that is affected by border thickness and padding.
+![](https://s3.amazonaws.com/codecademy-content/courses/web-101/htmlcss1-diagram__contentbox.svg)
+
+Fortunately, we can reset the entire box model and specify a new one: border-box.
+```css
+* {
+  box-sizing: border-box;
+}
+```
+![](https://s3.amazonaws.com/codecademy-content/courses/web-101/htmlcss1-diagram__borderbox.svg)
+
+#Position
+Default is static
+
+##Relative
+Allows to set position (top, bottom etc) in relation to original position
+
+##Absolute
+All other elements on the page will ignore the element and act like it is not present on the page.
+
+##Fixed
+Will always stay on same position on screen (if user scrolls)
+
+#Float
+Need to specify width of div
+
+#Clear
+Setting the clear property of an element lets you specify how elements should behave when they bump into each other on the page. 
+
+left - the left side of the element will not touch any other element within the same containing element.
+right - the right side of the element will nottouch any other element within the same containing element.
+both - neither side of the element will touch any other element within the same containing element.
+none - the element can touch either side.
+
+For example you float an image left but it then affects the positioning of another div (for example text now moves to the right of the image). Clear it to still have the text separated on its own line - no floating elements allowed around the text.
+```css
+img {
+    float: left;
+}
+
+p.clear {
+    clear: both;
+}
+```
