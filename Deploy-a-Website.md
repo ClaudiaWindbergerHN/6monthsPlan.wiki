@@ -1,4 +1,4 @@
-# Host with GitHub
+# HOST WITH GITHUB
 
 ## Create repo with following naming
 ```command
@@ -36,3 +36,41 @@ git commit -m "Save my work"
 ```
 git push -u origin master
 ```
+
+# PURCHASE A URL WITH Amazon Web Services (AWS) 
+https://aws.amazon.com.
+
+Products -> Amazon Route 53
+Type URL without www
+
+# CONNECT URL TO GITHUB WEBSITE
+1. In repo: new file
+2. Name it CNAME
+3. In the editor type in purchased URL (with www) and commit
+5. Open repo settings and scroll down to GitHub pages - check if it has been published
+6. Create DNS records: Route 53 -> go to Hosted Zones on left side and click on domain name
+7. Save the name servers somewhere
+8. On the left side click on Registered domains and your domain
+9. Create an Address record, which directs a domain to an IP: Click "Create Record Set"
+10. Leave name blank and set type to "A - IPv4 address"
+11. In value enter GitHubs IP addresses: 
+192.30.252.153
+192.30.252.154
+12. Create sub domain for www address: Create record set
+13. As name enter "www" and choose "CNAME - Canonical name" as type
+14. Enter the URL github assigned to you for CNAME: your-user-name.github.io
+
+You've now created two DNS records: an A record for yourcustomdomain.com and a CNAME record for www.yourcustomdomain.com. Let's make sure they both work.
+
+We can also use the dig command in the terminal to look up your domain name and make sure that the CNAME and A records were properly set.
+
+```
+ig www.yourcustomdomain.com
+```
+If all is correct, you should see an A (for A record) in the output along with the two IP addresses we added for the A record.
+
+You should also see CNAME in the output along with your custom domain name and the GitHub default domain name.
+
+
+
+
