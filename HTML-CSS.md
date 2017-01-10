@@ -124,3 +124,32 @@ p.clear {
     clear: both;
 }
 ```
+
+#Images
+By default images are inline -> to change their behaviour must be changed to inline-block
+
+##Background positioning
+```css
+background-position: right center;
+```
+Combine url repeat and position
+```css
+p {
+  background: url("#") no-repeat right center;
+}
+```
+
+##Background-size
+Cover: fills out container completely
+Contain: Expands to full width (but maybe not hight)
+
+##Background-attachment
+Define if image moves when user is scrolling (scroll or fixed)
+
+##Background gradient
+```css
+ background-image: -webkit-linear-gradient(#666CCC, #BC1324);
+```
+
+#Tables
+For easy styling use tbody, thead, tfoot
