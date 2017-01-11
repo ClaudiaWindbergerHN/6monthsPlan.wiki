@@ -8,6 +8,7 @@ var myBoolean = true;
 // Print
 console.log("Name: " + myString);
 ```
+If instead of print you just want to save result use "return"
 
 #Random
 Random number between 0 and 1
