@@ -117,3 +117,18 @@ var bucketList = ['item 0', 'item 1', 'item 2'];
 
 bucketList.pop();
 ```
+
+#Loops
+##For loops
+```js
+var animals = ["Grizzly Bear", "Sloth", "Sea Lion"];
+
+for (var i = 0; i < animals.length; i++) {
+  console.log(animals[i]);
+}
+
+// Output:
+// Grizzly Bear
+// Sloth
+// Sea Lion
+```
