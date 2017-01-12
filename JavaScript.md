@@ -86,3 +86,34 @@ pressPowerButton();
 pressPowerButton();
 // Output: Calculator turning off.
 ```
+
+#Arrays
+```js
+var bucketList = ['Rappel into a cave', 'Take a falconry class', 'Learn to juggle'];
+```
+
+##Print a character of a string - same as array
+```js
+var hello = 'Hello World';
+console.log(hello[6]);
+// Output: W
+```
+
+##Get length of array
+```js
+console.log(bucketList.length);
+```
+
+##Push new items to array
+```js
+var bucketList = ['item 0', 'item 1', 'item 2'];
+
+bucketList.push('item 3', 'item 4');
+```
+
+##Delete last item from array
+```js
+var bucketList = ['item 0', 'item 1', 'item 2'];
+
+bucketList.pop();
+```
