@@ -172,7 +172,16 @@ $("div").height("100px");
 ```js
 $('div').html("I love jQuery!");
 ```
-.val() is used to get the value of form elements. For example,
+.val() is used to get the value of form elements. Get the value of the first checked checkbox that jQuery finds:
 ```js
 $('input:checkbox:checked').val();
+```
+Get the value of a users input and store it in a variable
+```html
+<form name="checkListForm">
+	<input type="text" name="checkListItem"/>
+</form>
+```
+```js
+var toAdd = $("input[name=checkListItem]").val();
 ```
