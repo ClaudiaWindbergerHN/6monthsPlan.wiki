@@ -475,7 +475,7 @@ var spinner = $( "#spinner" ).spinner();
     <p>Text2</p>
   </div>
 </div>
-```html
+```
 ```js
   $( function() {
     $( "#tabs" ).tabs();
