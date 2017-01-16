@@ -296,4 +296,23 @@ $("input").focus(function(){
 });
 ```
 
+#jQuery UI
+A collection of widgets
+include it:
+```html
+<script src="//ajax.googleapis.com/ajax/libs/jqueryui/1.9.1/jquery-ui.min.js"></script>
+```
+##Explode
+```js
+$(this).effect("explode");
+```
 
+##Bounce
+```js
+$('div').effect('bounce', {times:2}, 200);
+```
+
+##Slide
+```js
+$(this).effect("slide", {times:3}, 500);
+```
