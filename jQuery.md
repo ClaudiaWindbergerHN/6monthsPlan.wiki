@@ -130,6 +130,38 @@ $(document).keydown(function(){
 });
 ```
 
+Perform different actions based on which key was pressed
+```js
+$(document).keydown(function(key) {
+        switch(parseInt(key.which)) {
+			// Left arrow key pressed
+			case 37:
+				$('img').animate({left: "-=10px"}, 'fast');
+				break;
+			// Up Arrow Pressed
+			case 38:
+				$('img').animate({top: "-=10px"}, 'fast');
+				break;
+			// Right Arrow Pressed
+			case 39:
+				$('img').animate({left: "+=10px"}, 'fast');
+				break;
+			// Down Arrow Pressed
+			case 40:
+				$('img').animate({top: "+=10px"}, 'fast');
+				break;
+		}
+	});
+```
+!Note: key.which returns which key was pressed
+
+###event.which
+```js
+$("input").keydown(function(event){ 
+    $("div").html("Key: " + event.which);
+});
+```
+
 #This
 We can select the specific element we clicked on with the jQuery selector $(this).
 ```js
