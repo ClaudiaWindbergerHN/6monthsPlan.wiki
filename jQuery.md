@@ -185,3 +185,31 @@ Get the value of a users input and store it in a variable
 ```js
 var toAdd = $("input[name=checkListItem]").val();
 ```
+
+##Change an element that has been added with a function
+You've created an element earlier (item):
+```js
+$(".list").append("<div class = "item">" + someVariable +"</div>");
+```
+Now you'd like to remove it, the usual way won't work:
+$('.item').click(function() {
+    $(this).remove();
+});
+It looks for elements when loading the document - at that time the element doesn't exist yet
+
+For this, we'll need a new event handler: .on(). You can think of .on() as a general handler that takes the event, its selector, and an action as inputs.
+
+###.on
+```js
+$(document).on('event', 'selector', function() {
+    Do something!
+});
+```
+So don't look for elements when loading document, look for it when clicking on the item
+```js
+$(document).on("click", ".item", function(){
+    $(this).remove();
+});
+```
+
+
