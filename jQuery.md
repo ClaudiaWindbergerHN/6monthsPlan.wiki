@@ -313,6 +313,183 @@ $('div').effect('bounce', {times:2}, 200);
 ```
 
 ##Slide
+The common slide effect would just be up and down
 ```js
 $(this).effect("slide", {times:3}, 500);
 ```
+
+##Accordion
+Easy slide effect (for opening menu)
+Already formated and ready
+```js
+$("#menu").accordion({collapsible: true, active: false});
+```
+
+##Draggable
+```js
+$("#car").draggable();
+```
+
+##Resizable
+```js
+$("div").resizable();
+```
+
+##Selectable
+```js
+$("ol").selectable();
+```
+Very useful on ol's
+
+##Sortable
+With drag and drop
+```js
+$("ol").sortable();
+```
+
+##Autocomplete
+```html
+<div class="ui-widget">
+  <label for="tags">Tags: </label>
+  <input id="tags">
+</div>
+```
+```js
+$( function() {
+    var availableTags = [
+      "Asp",
+      "C",
+      "C++",
+      "Java",
+      "JavaScript",
+    ];
+    $( "#tags" ).autocomplete({
+      source: availableTags
+    });
+  } );
+```
+
+##Checkboxradio
+formats all boxes
+```js
+$( function() {
+    $( "input" ).checkboxradio();
+  } );
+```
+
+##Datepicker
+```html
+<p>Date: <input type="text" id="datepicker"></p>
+```
+```js
+$( function() {
+    $( "#datepicker" ).datepicker();
+  } );
+```
+
+##Dialog
+Opens draggable and closable overlaying window
+```html
+<div id="dialog" title="Basic dialog">
+  <p>This is the default dialog which is useful for displaying information. The dialog window can be moved, resized and closed with the 'x' icon.</p>
+</div>
+```
+```js
+$( function() {
+    $( "#dialog" ).dialog();
+  } );
+```
+
+##Menu
+Transforms a list into nested menu
+```html
+<ul id="menu">
+  <li><div>Books</div></li>
+  <li><div>Clothing</div></li>
+  <li><div>Electronics</div>
+    <ul>
+      <li><div>Car Hifi</div></li>
+      <li><div>Utilities</div></li>
+    </ul>
+  </li>
+  <li><div>Music</div>
+    <ul>
+      <li><div>Rock</div>
+        <ul>
+          <li><div>Alternative</div></li>
+          <li><div>Classic</div></li>
+        </ul>
+      </li>
+      <li><div>Jazz</div>
+        <ul>
+          <li><div>Freejazz</div></li>
+          <li><div>Big Band</div></li>
+          <li><div>Modern</div></li>
+        </ul>
+      </li>
+      <li><div>Pop</div></li>
+    </ul>
+  </li>
+</ul>
+```
+```js
+$( function() {
+    $( "#menu" ).menu();
+  } );
+```
+
+##Slider
+Can be moved
+```html
+<div id="slider"></div>
+```
+```js
+  $( function() {
+    $( "#slider" ).slider();
+  } );
+```
+
+#Spinner
+Click up and down to select a number
+```html
+<p>
+  <label for="spinner">Select a value:</label>
+  <input id="spinner" name="value">
+</p>
+```
+```js
+var spinner = $( "#spinner" ).spinner();
+```
+
+##Tabs
+```html
+<div id="tabs">
+  <ul>
+    <li><a href="#tabs-1">Nunc tincidunt</a></li>
+    <li><a href="#tabs-2">Proin dolor</a></li>
+  </ul>
+  <div id="tabs-1">
+    <p>Text1</p>
+  </div>
+  <div id="tabs-2">
+    <p>Text2</p>
+  </div>
+</div>
+```html
+```js
+  $( function() {
+    $( "#tabs" ).tabs();
+  } );
+```
+
+##Tooltip
+Information box when hovering over an element
+```html
+<p><label for="age">Your age:</label><input id="age" title="We ask for your age only for statistical purposes."></p>
+```
+```js
+ $( function() {
+    $( document ).tooltip();
+  } );
+```
+
