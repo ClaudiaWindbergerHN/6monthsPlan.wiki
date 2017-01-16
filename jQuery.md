@@ -77,6 +77,14 @@ $('div').slideDown("slow");
 ```
 !Note: slideToggle handy for opening menu
 
+#Animate
+The .animate() effect takes two inputs: the animation to perform, and the time in which to perform the animation. 
+Find first div and move it to right
+```js
+$('div').animate({left:'+=10px'},500);
+```
+The += bit is just a shorthand for "take the existing number and add ten to it.
+
 #Events
 ##Click
 ```js
@@ -88,6 +96,37 @@ $('.example-class').on('click', function() {
 ```js
 $('div').mouseenter(function() {
     $('div').hide();
+});
+```
+##Hover
+```js
+$("div").hover(function(){
+    $(this).addClass("red");
+});
+```
+Different functions for hover (have a mouseenter/mouseleave effect). Separate the functions with ","
+```js
+$("div").hover(
+    function(){
+        $(this).addClass("active");
+    },
+    function(){
+        $(this).removeClass("active");
+    }
+);
+```
+
+##dblclick
+```js
+$("div").dblclick(function(){
+    $(this).fadeOut("fast");
+}); 
+```
+
+##keyDown / keyUp
+```js
+$(document).keydown(function(){
+  $("div").animate({left:"+=10px"}, 500);
 });
 ```
 
@@ -209,6 +248,19 @@ So don't look for elements when loading document, look for it when clicking on t
 ```js
 $(document).on("click", ".item", function(){
     $(this).remove();
+});
+```
+
+#Focus
+An element has focus when we click on it or tab over to it. Often used for forms.
+```html
+<form>
+   Name: <input type='text' name='name'></input>
+</form>
+```
+```js
+$("input").focus(function(){
+     $(this).css("outline-color", "#FF0000");
 });
 ```
 
