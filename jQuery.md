@@ -1,3 +1,9 @@
+Link to a js file and include jquery before closing body tag
+```js
+<script src='https://code.jquery.com/jquery-3.1.0.min.js'></script>
+<script src='js/main.js'></script>
+```
+
 #Call a function when the page is ready
 ```js
 function main(){
@@ -5,11 +11,26 @@ function main(){
 
 $(document).ready(main);
 ```
+OR
+```js
+$(document).ready(function() {
+    jQuery magic;
+});
+```
 
 #Define a variable and select a class
 It is a common convention to name variables that hold jQuery selectors with a dollar sign $.
 ```js
   var $skillset = $(".skillset");
+```
+But also normal variables are possible
+```js
+var lucky = 7;
+var name = "Codecademy";
+```
+Select multiple classes
+```js
+$(".pink, .red").fadeTo("slow", 0);
 ```
 
 #Hide, show and toggle elements
@@ -37,16 +58,36 @@ Animates the entry
 $('.example-class').slideToggle(400);
 ```
 
-#FadeIn elements
+#Fade
+##FadeIn / fadeOut
 ```js
 $('.example-class').fadeIn(400);
 ```
 Within fadeIn's parentheses, we can specify how long we want the fade to last in milliseconds. 400 (0.4secs) is the default.
 
-#Click event
+##FadeTo
+Fades to a certain opacity
+```js
+fadeTo('fast', 0.25);
+```
+
+#slideDown / slideUp / slideToggle
+```js
+$('div').slideDown("slow");
+```
+!Note: slideToggle handy for opening menu
+
+#Events
+##Click
 ```js
 $('.example-class').on('click', function() {
   // execute the code here when .example-class is clicked.
+});
+```
+##Mouseenter / mouseleave
+```js
+$('div').mouseenter(function() {
+    $('div').hide();
 });
 ```
 
@@ -73,4 +114,65 @@ $('.item-one').next().hide();
 $('.my-selector').text('Hello world!');
 ```
 
+#Create new HTML element
+Define a variable but instead of assigning it to element, create new element
+```js
+$p = $("<p>I'm a new paragraph!</p>");
+```
+##Inserting newly created element
+.append() inserts the specified element as the last child of the target element. .prepend() inserts the specified element as the first child of the target element.
+```js
+$(".info").append("<p>Stuff!</p>");
+$(".info").prepend("<p>Stuff!</p>");
+```
+##Add before or after a specific element
+(not as child)
+```js
+$('target').after('<tag>To add</tag>');
+```
 
+#Move elements around
+Move the paragraph after the div
+```js
+var $paragraph = $("p"); // existing element
+$("div").after($paragraph); // Move it!
+```
+
+#Empty and remove an element
+.empty() deletes an element's content and all its descendants. 
+.remove() deletes the element itself.
+```js
+.remove($paragraph);
+```
+
+#Add and remove class
+```js
+$("#text").addClass("highlighted");
+```
+You aren't selecting anything, you are modifying your element. This means that you do not need # or . before your class.
+
+##Toggle class
+```js
+$("#text").toggleClass("highlighted");
+```
+
+#Changing style
+##Changing width / height
+```js
+$("div").height("100px");
+```
+
+##Changing general CSS
+```js
+ $("div").css("background-color","#008800");
+```
+
+##Changing content
+.html() can be used to set the contents of the first element match it finds.
+```js
+$('div').html("I love jQuery!");
+```
+.val() is used to get the value of form elements. For example,
+```js
+$('input:checkbox:checked').val();
+```
