@@ -2,7 +2,7 @@ AngularJS is a JavaScript framework for data driven coding - especially dynamic 
 Makes it easy to build apps
 
 #Include Angular
-```
+```html
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
 ```
 
