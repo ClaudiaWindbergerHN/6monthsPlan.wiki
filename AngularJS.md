@@ -1,0 +1,35 @@
+AngularJS is a JavaScript framework for data driven coding - especially dynamic web apps and single page web apps
+Makes it easy to build apps
+
+#Include Angular
+```
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+```
+
+#Basic Structure
+##Modules
+A module contains the different components of an AngularJS app
+```js
+var app = angular.module("myApp", []);
+```
+
+##Directive
+We use the ng-app directive to define the application scope.
+```js
+<body ng-app="myApp">
+```
+This tells AngularJS that the myApp module will live within the <body> element
+
+##Controller
+A controller manages the app's data. 
+```js
+app.controller('MainController', ['$scope', function($scope) { 
+  $scope.title = 'Bla bla'; 
+  $scope.promo = 'More bla bla'; 
+  $scope.product = {
+  	name: 'The Book of Trees', 
+  	price: 19 
+  }
+}]);
+```
+Here we use the property title to store a string, and attach it to $scope.
