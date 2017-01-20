@@ -32,6 +32,12 @@ app.controller('MainController', ['$scope', function($scope) {
   }
 }]);
 ```
+Here we use the property title to store a string, and attach it to $scope.
+
+Like ng-app, ng-controller is a directive that defines the controller scope. This means that properties attached to $scope in MainController become available to use within the div.
+```js
+<div class="main" ng-controller="MainController">
+```
 ###Arrays in controllers
 The property of a controller can also contain arrays
 ```js
@@ -50,13 +56,11 @@ The property of a controller can also contain arrays
   } 
 ]
 ```
-
-Here we use the property title to store a string, and attach it to $scope.
-
-```js
-<div class="main" ng-controller="MainController">
+Use the whole array in div
+```html
+<div ng-repeat="product in products" class="col-md-6"> 
 ```
-Like ng-app, ng-controller is a directive that defines the controller scope. This means that properties attached to $scope in MainController become available to use within the div.
+
 
 ##Expression
 Are used to display values on the page that we defined in the controller before.
