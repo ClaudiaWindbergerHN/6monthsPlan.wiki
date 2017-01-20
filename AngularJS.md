@@ -38,6 +38,9 @@ Like ng-app, ng-controller is a directive that defines the controller scope. Thi
 ```js
 <div class="main" ng-controller="MainController">
 ```
+
+Advantage with repeat: whenever you add more elements in the controller it automatically adds it on the website
+
 ###Arrays in controllers
 The property of a controller can also contain arrays
 ```js
