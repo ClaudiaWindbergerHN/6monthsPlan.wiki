@@ -81,3 +81,9 @@ Display uppercase
 ```html
 {{ product.name | uppercase }}
 ```
+
+###Use the image of a controller
+Especially handy if you repeat elements of an array
+```html
+<img ng-src="{{ product.cover }}">
+```
