@@ -44,3 +44,17 @@ Are used to display values on the page that we defined in the controller before.
 ```js
 <h1>{{ title }}</h1>
 ```
+
+###Format the value of an expression
+Format a number - to display currency
+```html
+{{ product.price | currency }}
+```
+Display a date
+```
+{{ product.pubdate | date }}
+```
+Display uppercase
+```html
+{{ product.name | uppercase }}
+```
