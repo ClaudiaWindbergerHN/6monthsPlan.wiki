@@ -198,3 +198,54 @@ SELECT price, ROUND(AVG(downloads), 2)
 FROM apps
 GROUP BY price;
 ```
+
+#MULTIPLE TABLES
+Define primary key on which tables can be combared
+```sql
+CREATE TABLE artists(id INTEGER PRIMARY KEY, name TEXT)
+```
+By specifying that the id column is the PRIMARY KEY, SQL makes sure that:
+None of the values in this column are NULL
+Each value in this column is unique
+
+Database
+Those two will return the same, the album table contains a column with the artist id
+```sql
+SELECT * FROM albums WHERE artist_id = 3;
+SELECT * FROM artists WHERE id = 3;
+```
+
+##Get data from different tables
+```sql
+SELECT *
+FROM albums
+JOIN artists ON
+  albums.artist_id = artists.id;
+```
+Select all albums and join them with artists -> to do so look at artist_id in albums and compare to id in artists
+
+##If one table has missing values in the column you use to compare
+For example not all albums include the artist but you still want them to be included
+```sql
+SELECT *
+FROM albums
+LEFT JOIN artists ON
+  albums.artist_id = artists.id;
+```
+This makes sure all values in the left table appear - even if there is no matching value in the right table - NULL values will appear
+(left table means first table in statement)
+
+##Renaming column names for the result
+It can be confusing if two tables have the same column heading, so we just rename it:
+```sql
+SELECT
+  albums.name AS 'Album',
+  albums.year,
+  artists.name AS 'Artist'
+FROM
+  albums
+JOIN artists ON
+  albums.artist_id = artists.id
+WHERE
+  albums.year > 1980;
+```
