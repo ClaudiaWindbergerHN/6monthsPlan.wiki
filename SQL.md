@@ -88,7 +88,7 @@ WHERE name LIKE '%man%';
 ```
 % is a wildcard character that matches zero or more missing letters in the pattern.
 
-##BETWEEN
+###BETWEEN
 ```sql
 SELECT * 
 FROM movies
@@ -100,10 +100,101 @@ FROM movies
 WHERE year BETWEEN 1990 AND 2000;
 ```
 
-##Multiple filters
+###Multiple filters
+AND
 ```sql
 SELECT *
 FROM movies
-WHERE year BETWEEN 1990 AND 200
+WHERE year BETWEEN 1990 AND 2000
 AND genre = "comedy";
+```
+OR
+```sql
+SELECT * 
+FROM movies
+WHERE genre = 'comedy'
+OR year < 1980;
+```
+
+##Order
+```sql
+SELECT * 
+FROM movies
+ORDER BY imdb_rating DESC;
+```
+
+##Limit
+Only returns lowest 3 rows
+```sql
+SELECT * 
+FROM movies
+ORDER BY imdb_rating ASC
+LIMIT 3;
+```
+
+#AGGREGATE FUNCTIONS (calculations)
+##Count
+The number of rows
+```sql
+SELECT COUNT(*) FROM apps;
+```
+With a filter
+```sql
+SELECT COUNT(*)
+FROM apps
+WHERE price = 0;
+```
+
+##Group by
+Take each unique value from a column and count amount of rows
+```sql
+SELECT price, COUNT(*) FROM apps
+GROUP BY price;
+```
+This will list each price and count how many apps have this price
+
+###In combination with filter
+```sql
+SELECT price, COUNT(*) 
+FROM apps
+WHERE downloads > 20000
+GROUP BY price;
+```
+
+##SUM
+```sql
+SELECT SUM(downloads) 
+FROM apps;
+```
+In combination with group
+```sql
+SELECT category, SUM(downloads)
+FROM apps
+GROUP BY category;
+```
+
+##MAX/MIN
+Shows the most popular one
+```sql
+SELECT MAX(downloads)
+FROM fake_apps;
+```
+In compination with group
+```sql
+SELECT name, category, MAX(downloads) 
+FROM apps
+GROUP BY category;
+```
+Shows most popular of each category
+
+##Average
+```sql
+SELECT AVG(downloads) 
+FROM apps;
+```
+Combine with group and round to 2 decimals
+```sql
+SELECT price, ROUND(AVG(downloads), 2) 
+FROM apps
+GROUP BY price;
 ```
