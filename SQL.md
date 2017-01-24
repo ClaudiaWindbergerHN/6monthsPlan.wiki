@@ -249,3 +249,39 @@ JOIN artists ON
 WHERE
   albums.year > 1980;
 ```
+
+#SUBQUERIES
+Also called table transformation. We nest one query with another.
+
+##Non correlating subqueries
+A non-correlated subquery is a subquery that can be run independently of the outer query.
+Example: We did a query to find out which airports have an elevation level of more than 2000 
+```sql
+SELECT code 
+  FROM airports 
+  WHERE elevation > 2000;
+```
+We want to use this as a filter for another query:
+```sql
+SELECT * 
+FROM flights 
+WHERE origin in (
+    SELECT code 
+    FROM airports 
+    WHERE elevation > 2000);
+```
+
+Can also be performed on a single table
+Example: We'd like to know how many flights there are on average on Fridays
+```sql
+SELECT a.dep_month, a.dep_day_of_week, AVG(a.flight_count) AS average_flights
+  FROM (
+        SELECT dep_month, dep_day_of_week,ndep_date,
+               COUNT(*) AS flight_count
+        FROM flights
+        GROUP BY 1,2,3
+       ) a
+ GROUP BY 1,2
+ ORDER BY 1,2;
+```
+The inner query provides the count of flights by day, and the outer query uses the inner query’s result set to compute the average by day of week of a given month.
