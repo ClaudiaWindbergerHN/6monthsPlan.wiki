@@ -298,3 +298,28 @@ WHERE distance > (
   FROM flights
   WHERE carrier = f.carrier);
 ```
+
+#UNIONS
+Allow us to use data from different tables - query a merged result
+
+If you need to merge rows you can simply use JOIN (see above). If you want to merge columns you need to use UNION.
+```sql
+SELECT brand FROM legacy_products
+UNION 
+SELECT brand FROM new_products;
+```
+The number and order of columns must be the same
+
+##Allow duplicate values
+```sql
+SELECT id, sale_price FROM order_items
+UNION ALL
+SELECT id, sale_price FROM order_items_historic;
+```
+The result can be included in other queries
+```sql
+SELECT count(*) FROM (
+  SELECT id, sale_price FROM order_items
+  UNION ALL
+  SELECT id, sale_price FROM order_items_historic) as a;
+```
