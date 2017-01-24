@@ -285,3 +285,16 @@ SELECT a.dep_month, a.dep_day_of_week, AVG(a.flight_count) AS average_flights
  ORDER BY 1,2;
 ```
 The inner query provides the count of flights by day, and the outer query uses the inner query’s result set to compute the average by day of week of a given month.
+
+##Correlating subqueries
+A row is processed in the outer query.Then, for that particular row in the outer query, the subquery is executed.
+
+In this example, we will find the list of all flights whose distance is above average for their carrier.
+```sql
+SELECT id
+FROM flights AS f
+WHERE distance > (
+  SELECT AVG(distance)
+  FROM flights
+  WHERE carrier = f.carrier);
+```
