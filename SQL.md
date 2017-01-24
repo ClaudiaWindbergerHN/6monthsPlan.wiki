@@ -323,3 +323,21 @@ SELECT count(*) FROM (
   UNION ALL
   SELECT id, sale_price FROM order_items_historic) as a;
 ```
+
+##Intersect
+Returns all rows from first table if it finds it in second table.
+For example we want to find out what brands of new products are already in store
+```sql
+SELECT brand FROM new_products
+INTERSECT
+SELECT brand FROM legacy_products;
+```
+
+##Except
+Is the other way around - returns rows from the first SELECT that aren't in the second SELECT
+```sql
+SELECT category FROM new_products
+EXCEPT
+SELECT category FROM legacy_products;
+```
+
