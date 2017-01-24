@@ -341,3 +341,5 @@ EXCEPT
 SELECT category FROM legacy_products;
 ```
 
+#AGGREGATE FUNCTIONS
+Date collected from multiple rows
