@@ -343,3 +343,7 @@ SELECT category FROM legacy_products;
 
 #AGGREGATE FUNCTIONS
 Date collected from multiple rows
+An example is count function
+
+##NULL
+!NOTE it's IS NOT NULL or IS NULL (not != NULL)
