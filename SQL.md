@@ -347,3 +347,47 @@ An example is count function
 
 ##NULL
 !NOTE it's IS NOT NULL or IS NULL (not != NULL)
+
+##Case statements
+```sql
+SELECT
+    CASE
+        WHEN elevation < 500 THEN 'Low'
+        WHEN elevation BETWEEN 500 AND 1999 THEN 'Medium'
+        WHEN elevation >= 2000 THEN 'High'
+        ELSE 'Unknown'
+    END AS elevation_tier
+    , COUNT(*)
+FROM airports
+GROUP BY 1;
+```
+If ELSE is not included, the result will be NULL. Also notice the shorthand method of referencing columns to use in GROUP BY, so we don't have to rewrite the entire Case Statement.
+
+elevation_tier is the output column
+
+###CASE WHEN
+Only display result when case is true
+```sql
+SELECT    state, 
+    COUNT(CASE WHEN elevation >= 2000 THEN 1 ELSE NULL END) as count_high_elevation_aiports 
+FROM airports 
+GROUP BY state;
+```
+
+Combined with SUM example:
+We want to sum the total flight distance and compare that to the sum of flight distance from a particular airline
+```sql
+SELECT origin, sum(distance) as total_flight_distance, sum(CASE WHEN carrier = 'UA' THEN distance ELSE 0 END) as total_united_flight_distance 
+FROM flights 
+GROUP BY origin;
+```
+
+Combined with mathematical operators:
+We want to find out the percent of flight distance that is from United by origin airport.
+```sql
+SELECT origin, 100.0*(sum(CASE WHEN carrier = 'UN' THEN distance ELSE 0 END)/sum(distance)) as percentage_flight_distance_from_united 
+FROM flights 
+GROUP BY origin;
+```
+
+
