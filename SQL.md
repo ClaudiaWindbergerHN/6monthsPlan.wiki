@@ -414,3 +414,36 @@ SELECT DATETIME(manufacture_time, '+2 hours', '30 minutes', '1 day') as inspecti
 FROM baked_goods;
 ```
 
+##Round numbers
+```sql
+SELECT ROUND(ingredients_cost, 4) as rounded_cost
+FROM baked_goods;
+```
+Rounds to 4 decimals
+
+##SUM numbers
+```sql
+SELECT (number1 + number2);
+```
+
+##MAX / MIN
+Finds the overall greatest number
+```sql
+SELECT id, MAX(ingredients_cost, packaging_cost)
+FROM baked_goods;
+```
+
+##String manipulation
+
+###Combine strings
+```sql
+SELECT first_name || ' ' || last_name as full_name
+FROM bakeries;
+```
+
+###Replace
+Replace all underscores with spaces
+```sql
+SELECT id, REPLACE(ingredients,'_',' ') as item_ingredients
+from baked_goods;
+```
