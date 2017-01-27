@@ -390,4 +390,26 @@ FROM flights
 GROUP BY origin;
 ```
 
+#Date, Time and String Functions
+1. Date: YYYY-MM-DD
+2. Datetime or Timestamp: YYYY-MM-DD hh:mm:ss
 
+```sql
+SELECT DATETIME(delivery_time);
+FROM baked_goods;
+```
+
+We'd like to know the number of baked_goods manufactured by day
+```sql
+SELECT DATE(manufacture_time), count(*) as count_baked_goods
+FROM baked_goods
+GROUP BY DATE(manufacture_time);
+```
+The same is possible with TIME
+
+##Increment date or time
+Each dessert in our baked_goods table is inspected 2 hours, 30 minutes, and 1 day after the manufacture time
+```sql
+SELECT DATETIME(manufacture_time, '+2 hours', '30 minutes', '1 day') as inspection_time
+FROM baked_goods;
+```
