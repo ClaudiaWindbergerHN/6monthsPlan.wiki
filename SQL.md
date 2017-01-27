@@ -413,3 +413,4 @@ Each dessert in our baked_goods table is inspected 2 hours, 30 minutes, and 1 da
 SELECT DATETIME(manufacture_time, '+2 hours', '30 minutes', '1 day') as inspection_time
 FROM baked_goods;
 ```
+
