@@ -107,8 +107,26 @@ The ng-click is a directive. When <p> is clicked, it tells to run the plusOne() 
 Advantage: The function in the controller updates the state of the data. The view automatically changes and displays the updated data. The page doesn't need to reload at any point.
 
 #DIRECTIVES
-So far we've repeated the properties for each product when displaying it in the html.
-To avoid this we're using a seperate js file with a directive and teach the browser a new HTML element <app-info>, and use it in the view to display each app's details.
+Example: we have a controller like this
+```js
+app.controller('MainController', ['$scope', function($scope) {
+  $scope.move = {
+    icon: 'img/move.jpg',
+    title: 'MOVE',
+    developer: 'MOVE, Inc.',
+    price: 0.99
+  };
+
+  $scope.shutterbugg = {
+    icon: 'img/shutterbugg.jpg',
+    title: 'Shutterbugg',
+    developer: 'Chico Dusty',
+    price: 2.99
+  };
+}]);
+```
+We want to display all information of each product. So far we've inserted each of them separately.
+To avoid this we're using a seperate js file with a directive and teach the browser a new HTML element <app-info>, and use it in the view to display each app's details with just one line of code.
 
 To do so we create a new directive named appInfo in a file called appInfo.js
 ```js
@@ -123,6 +141,7 @@ app.directive('appInfo', function() {
 });
 ```
 The 'E' means it will be used as a new HTML element.
+
 scope specifies that we will pass information into this directive through an attribute named info. The = tells the directive to look for an attribute named info in the <app-info> element.
 
 The data in info becomes available to use in the template given by templateURL.
@@ -135,7 +154,7 @@ In the new html we define all information like we would do with each seperate in
 <p class="price">{{ info.price | currency }}</p>
 ```
 
-Then in index.html we use the new directive as the HTML element <app-info>. The objects from the controller's scope ($scope.shutterbugg) pass to the <app-info> element's info attribute so that it displays in the main html for each product. This keeps the main html short and clean.
+Then in index.html we use the new directive as the HTML element <app-info>. The objects from the controller's scope ($scope.shutterbugg) pass to the <app-info> element's info attribute so that it displays in the main html for each product. This keeps the main html short and clean. Also, as soon as you update the controller all new info will display automatically.
 ```html
  <app-info info="shutterbugg"></app-info>
 ```
