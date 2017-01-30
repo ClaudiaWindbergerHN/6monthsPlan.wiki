@@ -1,19 +1,19 @@
 AngularJS is a JavaScript framework for data driven coding - especially dynamic web apps and single page web apps
 Makes it easy to build apps
 
-#Include Angular
+#BASICS
+##Include Angular
 ```html
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
 ```
 
-#Basic Structure
 ##Modules
 A module contains the different components of an AngularJS app
 ```js
 var app = angular.module("myApp", []);
 ```
 
-##Directive
+##Directives
 We use the ng-app directive to define the application scope.
 ```js
 <body ng-app="myApp">
@@ -41,7 +41,7 @@ Like ng-app, ng-controller is a directive that defines the controller scope. Thi
 
 Advantage with repeat: whenever you add more elements in the controller it automatically adds it on the website
 
-###Arrays in controllers
+#ARRAYS (in controllers)
 The property of a controller can also contain arrays
 ```js
   $scope.product = [ 
@@ -65,13 +65,13 @@ Use the whole array in div
 ```
 
 
-##Expression
+#EXPRESSIONS
 Are used to display values on the page that we defined in the controller before.
 ```js
 <h1>{{ title }}</h1>
 ```
 
-###Format the value of an expression
+##Format the value of an expression
 Format a number - to display currency
 ```html
 {{ product.price | currency }}
@@ -85,8 +85,27 @@ Display uppercase
 {{ product.name | uppercase }}
 ```
 
-###Use the image of a controller
+##Use the image of a controller
 Especially handy if you repeat elements of an array
 ```html
 <img ng-src="{{ product.cover }}">
 ```
+
+#INTERACTIVE (ng-click)
+##ng-click
+We added the property likes to $scope.products and set it to 0. Now we want to increase the number each time the user clicks on it.
+```js
+$scope.plusOne = function(index) { 
+  $scope.products[index].likes += 1; 
+}; 
+```
+```html
+<p class="likes" ng-click="plusOne($index)">{{product.likes}}</p>
+```
+The ng-click is a directive. When <p> is clicked, it tells to run the plusOne() function in the controller.
+
+Advantage: The function in the controller updates the state of the data. The view automatically changes and displays the updated data. The page doesn't need to reload at any point.
+
+#DIRECTIVES
+So far we've repeated the properties for each product when defining it in the controller.
+To avoid this we're using a seperate js file with directives
