@@ -158,3 +158,62 @@ Then in index.html we use the new directive as the HTML element <app-info>. The 
 ```html
  <app-info info="shutterbugg"></app-info>
 ```
+
+##Directive and repeat
+To make it even shorter and avoid copy pasting the html above, use repeat to loop through all products
+```html
+<div class="card" ng-repeat="app in apps">
+   <app-info info="app"></app-info>
+</div>
+```
+Now we display all products and all information about them with just one line.
+
+##Interactive directives
+When creating a new directive add a fourth option called link
+```js
+app.directive('installApp', function() { 
+  return { 
+    restrict: 'E', 
+    scope: { 
+
+    }, 
+    templateUrl: 'js/directives/installApp.html',
+    link: function(scope, element, attrs) { 
+      scope.buttonText = "Install", 
+      scope.installed = false, 
+
+      scope.download = function() { 
+        element.toggleClass('btn-active'); 
+        if(scope.installed) { 
+          scope.buttonText = "Install"; 
+          scope.installed = false; 
+        } else { 
+          scope.buttonText = "Uninstall"; 
+          scope.installed = true; 
+        } 
+      } 
+    }
+  }; 
+});
+```
+There are 3 inputs
+scope refers to the directive's scope. Any new properties attached to $scope will become available to use in the directive's template.
+element refers to the directive's HTML element.
+attrs contains the element's attributes.
+
+In installApp.html we add:
+```html
+<button class="btn btn-active" ng-click="download()"> 
+  {{ buttonText }} 
+</button>
+```
+When the button is clicked, ng-click will tell AngularJS to run the download() function in the directive.
+
+The download() function uses the scope.installed property to check if an app is installed.
+
+Finally include it in index:
+```html
+<install-app></install-app>
+```
+
+Unlike jQuery which adds interactivity as a layer on top of HTML, AngularJS treats interactivity as a native component of HTML.
