@@ -271,3 +271,54 @@ It will now display the weather for all 3 days.
 Directives are a way to make standalone UI components, like <app-info>
 Services are a way to make standalone communication logic, like forecast which fetches weather data from a server
 
+#MULTI PAGE APP
+In a general js file we use angulars $routeProvider to define the route.
+We use .when() to map the URL / to to the controller HomeController and the template home.html
+```js
+app.config(function ($routeProvider) { 
+  $routeProvider 
+    .when('/', { 
+      controller: 'HomeController', 
+      templateUrl: 'views/home.html' 
+    }) 
+    .otherwise({ 
+      redirectTo: '/' 
+    }); 
+});
+```
+In photos.js we fetch the photos from the external json and can then use it in the controller.
+```js
+app.factory('photos', ['$http', function($http) {
+  return $http.get('https://s3.amazonaws.com/codecademy-content/courses/ltp4/photos-api/photos.json')
+         .success(function(data) {
+           return data;
+         })
+         .error(function(data) {
+           return data;
+         });
+}]);
+```
+
+In HomeController we access and store the photos - like with data in previous example.
+```js
+app.controller('HomeController', ['$scope', 'photos', function($scope, photos) {
+  photos.success(function(data) {
+    $scope.photos = data;
+  });
+}]);
+```
+
+We can now display it in home.html
+```html
+<div class="item col-md-4" ng-repeat="photo in photos">
+      <a href="#/photos/{{$index}}">
+          <img class="img-responsive" ng-src="{{ photo.url }}">
+          <p class="author">by {{ photo.author }}</p>
+      </a>
+ </div>
+```
+
+In index.html we can insert home.html:
+```html
+    <div ng-view></div>
+```
