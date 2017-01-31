@@ -217,3 +217,36 @@ Finally include it in index:
 ```
 
 Unlike jQuery which adds interactivity as a layer on top of HTML, AngularJS treats interactivity as a native component of HTML.
+
+#SERVICES
+If data is too much to enter manually or is constantly changing, entering it into the controller isn't enough anymore.
+We can read live data from a server instead.
+
+This external JSON object for example contains the weather forcast for the next 3 days
+https://s3.amazonaws.com/codecademy-content/courses/ltp4/forecast-api/forecast.json
+
+To access it (keep services in seperate js sheet):
+Create a new services called forecast. To get the URL we use $http - it is now available to use inside "forecast".
+```js
+app.factory('forecast', ['$http', function($http) { 
+  return $http.get('https://s3.amazonaws.com/codecademy-content/courses/ltp4/forecast-api/forecast.json') 
+            .success(function(data) { 
+              return data; 
+            }) 
+            .error(function(err) { 
+              return err; 
+            }); 
+}]);
+```
+In the controller we can now use the forecast service. First we add it so it's available to use. Inside the function we get the data from the server and store it in $scope.fiveDay.
+```js
+app.controller('MainController', ['$scope', 'forecast', function($scope, forecast) { 
+  forecast.success(function(data) {
+    $scope.fiveDay = data;
+  });
+}]);
+```
+In the index.html it can now be used as always
+```html
+ <h1>{{ fiveDay.city_name }}</h1>
+```
