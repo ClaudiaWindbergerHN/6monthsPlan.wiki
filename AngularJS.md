@@ -248,5 +248,26 @@ app.controller('MainController', ['$scope', 'forecast', function($scope, forecas
 ```
 In the index.html it can now be used as always
 ```html
- <h1>{{ fiveDay.city_name }}</h1>
+<div class="forecast" ng-repeat="day in fiveDay.days">
+  <div class="day row">
+    <div class="weekday">
+      <p>{{ day.datetime | date }}</p>
+    </div>
+    <div class="weather">
+      <img ng-src="{{ day.icon }}">
+    </div>
+    <div class="high">
+      <p>{{ day.high }}&deg;</p>
+    </div>
+    <div class="low">
+      <p>{{ day.low }}&deg;</p>
+   </div>
+ </div>
+</div>
 ```
+It will now display the weather for all 3 days.
+
+#DIRECTIVE - SERVICES
+Directives are a way to make standalone UI components, like <app-info>
+Services are a way to make standalone communication logic, like forecast which fetches weather data from a server
+
