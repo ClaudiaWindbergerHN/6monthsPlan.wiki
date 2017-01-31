@@ -322,3 +322,4 @@ In index.html we can insert home.html:
 ```html
     <div ng-view></div>
 ```
+Now when a user visits /, a view will be constructed by injecting home.html into the <div ng-view></div> in index.html.
