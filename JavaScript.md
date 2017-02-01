@@ -10,6 +10,18 @@ var myString = "undefined";
 var myNumber = 5;
 var myBoolean = true;
 
+##Strings
+Quotes in a string:
+```js
+var sampleStr = "Alan said, \"Peter is learning JavaScript\".";
+```
+String values are immutable, which means that they cannot be altered once created. You need to assign a new value:
+```js
+var myStr = "Bob";
+myStr = "Job";
+``` 
+!NOTE: Unlike strings, the entries of arrays are mutable and can be changed freely.
+
 // Print
 console.log("Name: " + myString);
 ```
